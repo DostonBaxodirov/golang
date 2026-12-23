@@ -1,0 +1,3566 @@
+{
+  "language": "Go",
+  "version": "1.27",
+  "total_sections": 28,
+  "total_topics": 558,
+  "parts": [
+    {
+      "part": 1,
+      "title": "Til asoslari",
+      "sections": [
+        {
+          "id": 1,
+          "title": "Kirish va muhit",
+          "topics": [
+            {
+              "id": "1.1",
+              "title": "Go tarixi va falsafasi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.2",
+              "title": "Go 1 moslik va'dasi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.3",
+              "title": "Go'ni o'rnatish",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.4",
+              "title": "GOROOT",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.5",
+              "title": "GOPATH",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.6",
+              "title": "GOBIN",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.7",
+              "title": "go env",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.8",
+              "title": "package main",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.9",
+              "title": "func main()",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.10",
+              "title": "import",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.11",
+              "title": "go run",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.12",
+              "title": "go build",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.13",
+              "title": "go install",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.14",
+              "title": "Izohlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.15",
+              "title": "Doc comments",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.16",
+              "title": "gofmt",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.17",
+              "title": "Kalit so'zlar (25 ta)",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.18",
+              "title": "Identifikatorlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "1.19",
+              "title": "Avtomatik nuqtali vergul",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "O'zgaruvchilar va konstantalar",
+          "topics": [
+            {
+              "id": "2.1",
+              "title": "var",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.2",
+              "title": "Qisqa e'lon :=",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.3",
+              "title": "Guruhli e'lon",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.4",
+              "title": "Zero value",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.5",
+              "title": "Blank identifier _",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.6",
+              "title": "const",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.7",
+              "title": "iota",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.8",
+              "title": "Typed va untyped konstantalar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.9",
+              "title": "Scope: universe, package, file, function, block",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.10",
+              "title": "Shadowing",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "2.11",
+              "title": "Eksport qilish (katta harf bilan boshlash)",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Ma'lumot turlari",
+          "topics": [
+            {
+              "id": "3.1",
+              "title": "bool",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.2",
+              "title": "string",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.3",
+              "title": "int, int8, int16, int32, int64",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.4",
+              "title": "uint, uint8, uint16, uint32, uint64",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.5",
+              "title": "uintptr",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.6",
+              "title": "float32, float64",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.7",
+              "title": "complex64, complex128",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.8",
+              "title": "byte",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.9",
+              "title": "rune",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.10",
+              "title": "Son literallari: 0b, 0o, 0x, 1_000",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.11",
+              "title": "Raw string",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.12",
+              "title": "Tur konversiyasi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.13",
+              "title": "Overflow",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.14",
+              "title": "Float aniqligi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.15",
+              "title": "Defined type",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.16",
+              "title": "Type alias",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.17",
+              "title": "Underlying type",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.18",
+              "title": "Comparable turlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.19",
+              "title": "Ordered turlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "3.20",
+              "title": "Assignability",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Operatorlar",
+          "topics": [
+            {
+              "id": "4.1",
+              "title": "Arifmetik operatorlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.2",
+              "title": "Taqqoslash operatorlari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.3",
+              "title": "Mantiqiy operatorlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.4",
+              "title": "Bitli operatorlar: &, |, ^, &^, <<, >>",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.5",
+              "title": "Qiymat berish operatorlari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.6",
+              "title": "++ va -- (statement)",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.7",
+              "title": "Pointer operatorlari: &, *",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.8",
+              "title": "Channel operatori <-",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "4.9",
+              "title": "Operatorlar ustuvorligi",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "title": "Boshqaruv konstruksiyalari",
+          "topics": [
+            {
+              "id": "5.1",
+              "title": "if / else",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.2",
+              "title": "Init statement bilan if",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.3",
+              "title": "for siklining shakllari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.4",
+              "title": "Cheksiz sikl",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.5",
+              "title": "slice",
+              "group": "for range",
+              "since": null
+            },
+            {
+              "id": "5.6",
+              "title": "map",
+              "group": "for range",
+              "since": null
+            },
+            {
+              "id": "5.7",
+              "title": "string",
+              "group": "for range",
+              "since": null
+            },
+            {
+              "id": "5.8",
+              "title": "channel",
+              "group": "for range",
+              "since": null
+            },
+            {
+              "id": "5.9",
+              "title": "butun son",
+              "group": "for range",
+              "since": "1.22"
+            },
+            {
+              "id": "5.10",
+              "title": "funksiya (iterator)",
+              "group": "for range",
+              "since": "1.23"
+            },
+            {
+              "id": "5.11",
+              "title": "Sikl o'zgaruvchisining har iteratsiyada yangilanishi",
+              "group": null,
+              "since": "1.22"
+            },
+            {
+              "id": "5.12",
+              "title": "switch",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.13",
+              "title": "Shartsiz switch",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.14",
+              "title": "fallthrough",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.15",
+              "title": "Type switch",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.16",
+              "title": "break",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.17",
+              "title": "continue",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.18",
+              "title": "Label",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "5.19",
+              "title": "goto",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "title": "Funksiyalar",
+          "topics": [
+            {
+              "id": "6.1",
+              "title": "Parametrlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.2",
+              "title": "Bir nechta qaytish qiymati",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.3",
+              "title": "Nomlangan qaytish qiymatlari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.4",
+              "title": "Variadic funksiyalar (...T)",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.5",
+              "title": "Funksiya qiymat sifatida",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.6",
+              "title": "Funksiya turlari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.7",
+              "title": "Higher-order funksiyalar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.8",
+              "title": "Anonim funksiya",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.9",
+              "title": "Closure",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.10",
+              "title": "Rekursiya",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.11",
+              "title": "defer va LIFO tartibi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.12",
+              "title": "defer argumentlari qachon hisoblanishi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.13",
+              "title": "init()",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.14",
+              "title": "Paket initsializatsiyasi tartibi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "6.15",
+              "title": "Pass by value",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "title": "Built-in funksiyalar",
+          "topics": [
+            {
+              "id": "7.1",
+              "title": "len",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.2",
+              "title": "cap",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.3",
+              "title": "make",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.4",
+              "title": "new",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.5",
+              "title": "new ifoda bilan: new(42)",
+              "group": null,
+              "since": "1.26"
+            },
+            {
+              "id": "7.6",
+              "title": "append",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.7",
+              "title": "copy",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.8",
+              "title": "delete",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.9",
+              "title": "clear",
+              "group": null,
+              "since": "1.21"
+            },
+            {
+              "id": "7.10",
+              "title": "min",
+              "group": null,
+              "since": "1.21"
+            },
+            {
+              "id": "7.11",
+              "title": "max",
+              "group": null,
+              "since": "1.21"
+            },
+            {
+              "id": "7.12",
+              "title": "close",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.13",
+              "title": "panic",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.14",
+              "title": "recover",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.15",
+              "title": "complex",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.16",
+              "title": "real",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.17",
+              "title": "imag",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.18",
+              "title": "print",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "7.19",
+              "title": "println",
+              "group": null,
+              "since": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Murakkab turlar",
+      "sections": [
+        {
+          "id": 8,
+          "title": "Array, slice, map, string",
+          "topics": [
+            {
+              "id": "8.1",
+              "title": "Qat'iy uzunlik",
+              "group": "Array",
+              "since": null
+            },
+            {
+              "id": "8.2",
+              "title": "Qiymat semantikasi",
+              "group": "Array",
+              "since": null
+            },
+            {
+              "id": "8.3",
+              "title": "Ichki tuzilishi: pointer, len, cap",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.4",
+              "title": "Slicing",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.5",
+              "title": "Full slice expression a[i:j:k]",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.6",
+              "title": "append va qayta allokatsiya",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.7",
+              "title": "Umumiy backing array muammosi",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.8",
+              "title": "nil slice va bo'sh slice",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.9",
+              "title": "Ko'p o'lchamli slice",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.10",
+              "title": "Slice va array konversiyasi",
+              "group": "Slice",
+              "since": null
+            },
+            {
+              "id": "8.11",
+              "title": "Comma-ok",
+              "group": "Map",
+              "since": null
+            },
+            {
+              "id": "8.12",
+              "title": "nil map",
+              "group": "Map",
+              "since": null
+            },
+            {
+              "id": "8.13",
+              "title": "Tasodifiy tartib",
+              "group": "Map",
+              "since": null
+            },
+            {
+              "id": "8.14",
+              "title": "Set sifatida ishlatish",
+              "group": "Map",
+              "since": null
+            },
+            {
+              "id": "8.15",
+              "title": "Concurrent yozishga xavfsiz emasligi",
+              "group": "Map",
+              "since": null
+            },
+            {
+              "id": "8.16",
+              "title": "Swiss Table implementatsiyasi",
+              "group": "Map",
+              "since": "1.24"
+            },
+            {
+              "id": "8.17",
+              "title": "O'zgarmaslik",
+              "group": "String",
+              "since": null
+            },
+            {
+              "id": "8.18",
+              "title": "UTF-8",
+              "group": "String",
+              "since": null
+            },
+            {
+              "id": "8.19",
+              "title": "Byte va rune bo'yicha yurish",
+              "group": "String",
+              "since": null
+            },
+            {
+              "id": "8.20",
+              "title": "strings.Builder",
+              "group": "String",
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "title": "Pointerlar",
+          "topics": [
+            {
+              "id": "9.1",
+              "title": "& operatori",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "9.2",
+              "title": "* operatori",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "9.3",
+              "title": "nil pointer",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "9.4",
+              "title": "Pointer va qiymat orasida tanlash",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "9.5",
+              "title": "Pointer arifmetikasi yo'qligi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "9.6",
+              "title": "unsafe.Pointer",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "title": "Struct",
+          "topics": [
+            {
+              "id": "10.1",
+              "title": "Struct e'lon qilish",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.2",
+              "title": "Struct literallari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.3",
+              "title": "Anonim struct",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.4",
+              "title": "Bo'sh struct struct{}",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.5",
+              "title": "Embedding",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.6",
+              "title": "Promoted field va metodlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.7",
+              "title": "Kompozitsiya",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.8",
+              "title": "Struct taglar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.9",
+              "title": "Structlarni taqqoslash",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.10",
+              "title": "Xotirada joylashuv va padding",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "10.11",
+              "title": "Literal kaliti sifatida ichki maydon selektori",
+              "group": null,
+              "since": "1.27"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "title": "Metodlar",
+          "topics": [
+            {
+              "id": "11.1",
+              "title": "Value receiver",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "11.2",
+              "title": "Pointer receiver",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "11.3",
+              "title": "Method set",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "11.4",
+              "title": "Method value",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "11.5",
+              "title": "Method expression",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "11.6",
+              "title": "Struct bo'lmagan turlarga metod qo'shish",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "title": "Interfeyslar",
+          "topics": [
+            {
+              "id": "12.1",
+              "title": "Yashirin (implicit) implementatsiya",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.2",
+              "title": "any",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.3",
+              "title": "Type assertion",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.4",
+              "title": "Type switch",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.5",
+              "title": "Interfeys embedding",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.6",
+              "title": "Kichik interfeyslar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.7",
+              "title": "Ichki tuzilishi (tur + qiymat)",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.8",
+              "title": "nil interfeys tuzog'i",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.9",
+              "title": "Compile-time tekshiruv: var _ I = (*T)(nil)",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "12.10",
+              "title": "error",
+              "group": "Standart interfeyslar",
+              "since": null
+            },
+            {
+              "id": "12.11",
+              "title": "fmt.Stringer",
+              "group": "Standart interfeyslar",
+              "since": null
+            },
+            {
+              "id": "12.12",
+              "title": "io.Reader",
+              "group": "Standart interfeyslar",
+              "since": null
+            },
+            {
+              "id": "12.13",
+              "title": "io.Writer",
+              "group": "Standart interfeyslar",
+              "since": null
+            },
+            {
+              "id": "12.14",
+              "title": "io.Closer",
+              "group": "Standart interfeyslar",
+              "since": null
+            },
+            {
+              "id": "12.15",
+              "title": "Accept interfaces, return structs",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "title": "Xatolar bilan ishlash",
+          "topics": [
+            {
+              "id": "13.1",
+              "title": "error interfeysi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.2",
+              "title": "errors.New",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.3",
+              "title": "fmt.Errorf",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.4",
+              "title": "%w bilan o'rash",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.5",
+              "title": "errors.Is",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.6",
+              "title": "errors.As",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.7",
+              "title": "errors.AsType",
+              "group": null,
+              "since": "1.26"
+            },
+            {
+              "id": "13.8",
+              "title": "errors.Join",
+              "group": null,
+              "since": "1.20"
+            },
+            {
+              "id": "13.9",
+              "title": "Sentinel xatolar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.10",
+              "title": "Maxsus xato turlari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.11",
+              "title": "panic va recover",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "13.12",
+              "title": "panic'ni qachon ishlatish",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "title": "Generics",
+          "topics": [
+            {
+              "id": "14.1",
+              "title": "Type parameter",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.2",
+              "title": "Type argument",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.3",
+              "title": "Constraint",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.4",
+              "title": "any constraint",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.5",
+              "title": "comparable",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.6",
+              "title": "cmp.Ordered",
+              "group": null,
+              "since": "1.21"
+            },
+            {
+              "id": "14.7",
+              "title": "Type set",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "14.8",
+              "title": "Union",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "14.9",
+              "title": "~T",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "14.10",
+              "title": "Generic funksiya",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.11",
+              "title": "Generic tur",
+              "group": null,
+              "since": "1.18"
+            },
+            {
+              "id": "14.12",
+              "title": "Generic type alias",
+              "group": null,
+              "since": "1.24"
+            },
+            {
+              "id": "14.13",
+              "title": "Type inference",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "14.14",
+              "title": "O'ziga murojaat qiluvchi constraint'lar",
+              "group": null,
+              "since": "1.26"
+            },
+            {
+              "id": "14.15",
+              "title": "Generic metodlar",
+              "group": null,
+              "since": "1.27"
+            },
+            {
+              "id": "14.16",
+              "title": "Generic metodlarning interfeyslardagi cheklovi",
+              "group": null,
+              "since": "1.27"
+            },
+            {
+              "id": "14.17",
+              "title": "GC shape stenciling",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "14.18",
+              "title": "Generics va interfeys orasida tanlash",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "title": "Iteratorlar",
+          "topics": [
+            {
+              "id": "15.1",
+              "title": "Range-over-func",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "15.2",
+              "title": "yield funksiyasi",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "15.3",
+              "title": "iter.Seq",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "15.4",
+              "title": "iter.Seq2",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "15.5",
+              "title": "iter.Pull",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "15.6",
+              "title": "slices paketidagi iteratorlar",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "15.7",
+              "title": "maps paketidagi iteratorlar",
+              "group": null,
+              "since": "1.23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Concurrency",
+      "sections": [
+        {
+          "id": 16,
+          "title": "Goroutine va channel",
+          "topics": [
+            {
+              "id": "16.1",
+              "title": "Concurrency va parallelism farqi",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.2",
+              "title": "CSP modeli",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.3",
+              "title": "Goroutine hayot sikli",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.4",
+              "title": "Goroutine leak",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.5",
+              "title": "Unbuffered channel",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.6",
+              "title": "Buffered channel",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.7",
+              "title": "Yo'nalishli channel",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.8",
+              "title": "close",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.9",
+              "title": "Channel ustida range",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.10",
+              "title": "Channel comma-ok",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.11",
+              "title": "nil channel xatti-harakati",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.12",
+              "title": "Yopilgan channel xatti-harakati",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.13",
+              "title": "select",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.14",
+              "title": "select default",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "16.15",
+              "title": "select bilan timeout",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "title": "Sinxronizatsiya",
+          "topics": [
+            {
+              "id": "17.1",
+              "title": "Mutex",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.2",
+              "title": "RWMutex",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.3",
+              "title": "WaitGroup",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.4",
+              "title": "WaitGroup.Go",
+              "group": "sync",
+              "since": "1.25"
+            },
+            {
+              "id": "17.5",
+              "title": "Once",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.6",
+              "title": "OnceFunc",
+              "group": "sync",
+              "since": "1.21"
+            },
+            {
+              "id": "17.7",
+              "title": "OnceValue",
+              "group": "sync",
+              "since": "1.21"
+            },
+            {
+              "id": "17.8",
+              "title": "Cond",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.9",
+              "title": "Pool",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.10",
+              "title": "Map",
+              "group": "sync",
+              "since": null
+            },
+            {
+              "id": "17.11",
+              "title": "Atomik turlar va amallar",
+              "group": "sync/atomic",
+              "since": null
+            },
+            {
+              "id": "17.12",
+              "title": "CAS (compare-and-swap)",
+              "group": "sync/atomic",
+              "since": null
+            },
+            {
+              "id": "17.13",
+              "title": "cancel",
+              "group": "context",
+              "since": null
+            },
+            {
+              "id": "17.14",
+              "title": "timeout",
+              "group": "context",
+              "since": null
+            },
+            {
+              "id": "17.15",
+              "title": "deadline",
+              "group": "context",
+              "since": null
+            },
+            {
+              "id": "17.16",
+              "title": "value",
+              "group": "context",
+              "since": null
+            },
+            {
+              "id": "17.17",
+              "title": "cause",
+              "group": "context",
+              "since": "1.20"
+            },
+            {
+              "id": "17.18",
+              "title": "AfterFunc",
+              "group": "context",
+              "since": "1.21"
+            },
+            {
+              "id": "17.19",
+              "title": "errgroup",
+              "group": "golang.org/x/sync",
+              "since": null
+            },
+            {
+              "id": "17.20",
+              "title": "semaphore",
+              "group": "golang.org/x/sync",
+              "since": null
+            },
+            {
+              "id": "17.21",
+              "title": "singleflight",
+              "group": "golang.org/x/sync",
+              "since": null
+            },
+            {
+              "id": "17.22",
+              "title": "Race condition",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.23",
+              "title": "Data race",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.24",
+              "title": "-race detektori",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.25",
+              "title": "Deadlock",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.26",
+              "title": "Livelock",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.27",
+              "title": "Starvation",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.28",
+              "title": "Go memory model",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "17.29",
+              "title": "Happens-before",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "title": "Concurrency patternlari",
+          "topics": [
+            {
+              "id": "18.1",
+              "title": "Worker pool",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.2",
+              "title": "Pipeline",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.3",
+              "title": "Fan-in",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.4",
+              "title": "Fan-out",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.5",
+              "title": "Generator",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.6",
+              "title": "Semaphore",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.7",
+              "title": "Pub/sub",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.8",
+              "title": "Or-done",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.9",
+              "title": "Tee",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.10",
+              "title": "Rate limiting",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.11",
+              "title": "Backpressure",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "18.12",
+              "title": "Graceful shutdown",
+              "group": null,
+              "since": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Runtime va ichki tuzilish",
+      "sections": [
+        {
+          "id": 19,
+          "title": "Runtime va xotira",
+          "topics": [
+            {
+              "id": "19.1",
+              "title": "G-M-P modeli",
+              "group": "Scheduler",
+              "since": null
+            },
+            {
+              "id": "19.2",
+              "title": "Work stealing",
+              "group": "Scheduler",
+              "since": null
+            },
+            {
+              "id": "19.3",
+              "title": "Preemption",
+              "group": "Scheduler",
+              "since": null
+            },
+            {
+              "id": "19.4",
+              "title": "Netpoller",
+              "group": "Scheduler",
+              "since": null
+            },
+            {
+              "id": "19.5",
+              "title": "GOMAXPROCS",
+              "group": "Scheduler",
+              "since": null
+            },
+            {
+              "id": "19.6",
+              "title": "Konteyner limitlarini hisobga olish",
+              "group": "Scheduler",
+              "since": "1.25"
+            },
+            {
+              "id": "19.7",
+              "title": "Stack va heap",
+              "group": "Xotira",
+              "since": null
+            },
+            {
+              "id": "19.8",
+              "title": "Stack o'sishi",
+              "group": "Xotira",
+              "since": null
+            },
+            {
+              "id": "19.9",
+              "title": "Escape analysis",
+              "group": "Xotira",
+              "since": null
+            },
+            {
+              "id": "19.10",
+              "title": "Allocator: mcache, mcentral, mheap",
+              "group": "Xotira",
+              "since": null
+            },
+            {
+              "id": "19.11",
+              "title": "Size class",
+              "group": "Xotira",
+              "since": null
+            },
+            {
+              "id": "19.12",
+              "title": "Tri-color mark-sweep",
+              "group": "Garbage collector",
+              "since": null
+            },
+            {
+              "id": "19.13",
+              "title": "Write barrier",
+              "group": "Garbage collector",
+              "since": null
+            },
+            {
+              "id": "19.14",
+              "title": "Green Tea GC",
+              "group": "Garbage collector",
+              "since": "1.26"
+            },
+            {
+              "id": "19.15",
+              "title": "GOGC",
+              "group": "Garbage collector",
+              "since": null
+            },
+            {
+              "id": "19.16",
+              "title": "GOMEMLIMIT",
+              "group": "Garbage collector",
+              "since": "1.19"
+            },
+            {
+              "id": "19.17",
+              "title": "weak paketi",
+              "group": null,
+              "since": "1.24"
+            },
+            {
+              "id": "19.18",
+              "title": "unique paketi",
+              "group": null,
+              "since": "1.23"
+            },
+            {
+              "id": "19.19",
+              "title": "runtime.AddCleanup",
+              "group": null,
+              "since": "1.24"
+            },
+            {
+              "id": "19.20",
+              "title": "runtime.SetFinalizer",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "19.21",
+              "title": "runtime.KeepAlive",
+              "group": null,
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "title": "Past daraja",
+          "topics": [
+            {
+              "id": "20.1",
+              "title": "Type",
+              "group": "reflect",
+              "since": null
+            },
+            {
+              "id": "20.2",
+              "title": "Value",
+              "group": "reflect",
+              "since": null
+            },
+            {
+              "id": "20.3",
+              "title": "Kind",
+              "group": "reflect",
+              "since": null
+            },
+            {
+              "id": "20.4",
+              "title": "Struct taglarini o'qish",
+              "group": "reflect",
+              "since": null
+            },
+            {
+              "id": "20.5",
+              "title": "Sizeof",
+              "group": "unsafe",
+              "since": null
+            },
+            {
+              "id": "20.6",
+              "title": "Offsetof",
+              "group": "unsafe",
+              "since": null
+            },
+            {
+              "id": "20.7",
+              "title": "Alignof",
+              "group": "unsafe",
+              "since": null
+            },
+            {
+              "id": "20.8",
+              "title": "Slice",
+              "group": "unsafe",
+              "since": null
+            },
+            {
+              "id": "20.9",
+              "title": "String",
+              "group": "unsafe",
+              "since": null
+            },
+            {
+              "id": "20.10",
+              "title": "cgo",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "20.11",
+              "title": "Go assembly",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "20.12",
+              "title": "Parsing",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.13",
+              "title": "Type checking",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.14",
+              "title": "SSA",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.15",
+              "title": "Linking",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.16",
+              "title": "Inlining",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.17",
+              "title": "Bounds check elimination",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.18",
+              "title": "Devirtualization",
+              "group": "Compiler",
+              "since": null
+            },
+            {
+              "id": "20.19",
+              "title": "//go:build",
+              "group": "Direktivalar",
+              "since": null
+            },
+            {
+              "id": "20.20",
+              "title": "//go:embed",
+              "group": "Direktivalar",
+              "since": null
+            },
+            {
+              "id": "20.21",
+              "title": "//go:generate",
+              "group": "Direktivalar",
+              "since": null
+            },
+            {
+              "id": "20.22",
+              "title": "//go:noinline",
+              "group": "Direktivalar",
+              "since": null
+            },
+            {
+              "id": "20.23",
+              "title": "//go:linkname",
+              "group": "Direktivalar",
+              "since": null
+            },
+            {
+              "id": "20.24",
+              "title": "simd (eksperimental)",
+              "group": null,
+              "since": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Standart kutubxona",
+      "sections": [
+        {
+          "id": 21,
+          "title": "Asosiy paketlar",
+          "topics": [
+            {
+              "id": "21.1",
+              "title": "fmt",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.2",
+              "title": "strings",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.3",
+              "title": "strconv",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.4",
+              "title": "unicode",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.5",
+              "title": "unicode/utf8",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.6",
+              "title": "regexp",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.7",
+              "title": "text/template",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.8",
+              "title": "html/template",
+              "group": "Matn",
+              "since": null
+            },
+            {
+              "id": "21.9",
+              "title": "slices",
+              "group": "Kolleksiya",
+              "since": "1.21"
+            },
+            {
+              "id": "21.10",
+              "title": "maps",
+              "group": "Kolleksiya",
+              "since": "1.21"
+            },
+            {
+              "id": "21.11",
+              "title": "cmp",
+              "group": "Kolleksiya",
+              "since": "1.21"
+            },
+            {
+              "id": "21.12",
+              "title": "sort",
+              "group": "Kolleksiya",
+              "since": null
+            },
+            {
+              "id": "21.13",
+              "title": "container/heap",
+              "group": "Kolleksiya",
+              "since": null
+            },
+            {
+              "id": "21.14",
+              "title": "container/list",
+              "group": "Kolleksiya",
+              "since": null
+            },
+            {
+              "id": "21.15",
+              "title": "container/ring",
+              "group": "Kolleksiya",
+              "since": null
+            },
+            {
+              "id": "21.16",
+              "title": "io",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.17",
+              "title": "bufio",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.18",
+              "title": "bytes",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.19",
+              "title": "os",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.20",
+              "title": "os.Root",
+              "group": "I/O va fayl",
+              "since": "1.24"
+            },
+            {
+              "id": "21.21",
+              "title": "io/fs",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.22",
+              "title": "path/filepath",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.23",
+              "title": "embed",
+              "group": "I/O va fayl",
+              "since": null
+            },
+            {
+              "id": "21.24",
+              "title": "encoding/json",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.25",
+              "title": "encoding/json/v2",
+              "group": "Kodlash",
+              "since": "1.27"
+            },
+            {
+              "id": "21.26",
+              "title": "encoding/json/jsontext",
+              "group": "Kodlash",
+              "since": "1.27"
+            },
+            {
+              "id": "21.27",
+              "title": "encoding/xml",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.28",
+              "title": "encoding/csv",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.29",
+              "title": "encoding/gob",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.30",
+              "title": "encoding/binary",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.31",
+              "title": "encoding/base64",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.32",
+              "title": "encoding/hex",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.33",
+              "title": "encoding/pem",
+              "group": "Kodlash",
+              "since": null
+            },
+            {
+              "id": "21.34",
+              "title": "net",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.35",
+              "title": "net/http",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.36",
+              "title": "net/http/httptest",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.37",
+              "title": "net/url",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.38",
+              "title": "net/netip",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.39",
+              "title": "net/smtp",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.40",
+              "title": "net/rpc",
+              "group": "Tarmoq",
+              "since": null
+            },
+            {
+              "id": "21.41",
+              "title": "database/sql",
+              "group": "Baza va log",
+              "since": null
+            },
+            {
+              "id": "21.42",
+              "title": "log",
+              "group": "Baza va log",
+              "since": null
+            },
+            {
+              "id": "21.43",
+              "title": "log/slog",
+              "group": "Baza va log",
+              "since": "1.21"
+            },
+            {
+              "id": "21.44",
+              "title": "time",
+              "group": "Vaqt va matematika",
+              "since": null
+            },
+            {
+              "id": "21.45",
+              "title": "math",
+              "group": "Vaqt va matematika",
+              "since": null
+            },
+            {
+              "id": "21.46",
+              "title": "math/big",
+              "group": "Vaqt va matematika",
+              "since": null
+            },
+            {
+              "id": "21.47",
+              "title": "math/bits",
+              "group": "Vaqt va matematika",
+              "since": null
+            },
+            {
+              "id": "21.48",
+              "title": "math/rand/v2",
+              "group": "Vaqt va matematika",
+              "since": "1.22"
+            },
+            {
+              "id": "21.49",
+              "title": "os/exec",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.50",
+              "title": "os/signal",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.51",
+              "title": "syscall",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.52",
+              "title": "runtime",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.53",
+              "title": "runtime/debug",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.54",
+              "title": "plugin",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.55",
+              "title": "flag",
+              "group": "Tizim",
+              "since": null
+            },
+            {
+              "id": "21.56",
+              "title": "archive/zip",
+              "group": "Arxiv va siqish",
+              "since": null
+            },
+            {
+              "id": "21.57",
+              "title": "archive/tar",
+              "group": "Arxiv va siqish",
+              "since": null
+            },
+            {
+              "id": "21.58",
+              "title": "compress/gzip",
+              "group": "Arxiv va siqish",
+              "since": null
+            },
+            {
+              "id": "21.59",
+              "title": "compress/flate",
+              "group": "Arxiv va siqish",
+              "since": null
+            },
+            {
+              "id": "21.60",
+              "title": "go/ast",
+              "group": "Kod tahlili",
+              "since": null
+            },
+            {
+              "id": "21.61",
+              "title": "go/parser",
+              "group": "Kod tahlili",
+              "since": null
+            },
+            {
+              "id": "21.62",
+              "title": "go/token",
+              "group": "Kod tahlili",
+              "since": null
+            },
+            {
+              "id": "21.63",
+              "title": "go/types",
+              "group": "Kod tahlili",
+              "since": null
+            },
+            {
+              "id": "21.64",
+              "title": "go/format",
+              "group": "Kod tahlili",
+              "since": null
+            },
+            {
+              "id": "21.65",
+              "title": "uuid",
+              "group": "Boshqa",
+              "since": "1.27"
+            },
+            {
+              "id": "21.66",
+              "title": "hash",
+              "group": "Boshqa",
+              "since": null
+            },
+            {
+              "id": "21.67",
+              "title": "hash/maphash",
+              "group": "Boshqa",
+              "since": null
+            },
+            {
+              "id": "21.68",
+              "title": "image",
+              "group": "Boshqa",
+              "since": null
+            },
+            {
+              "id": "21.69",
+              "title": "mime",
+              "group": "Boshqa",
+              "since": null
+            },
+            {
+              "id": "21.70",
+              "title": "expvar",
+              "group": "Boshqa",
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "title": "Kriptografiya",
+          "topics": [
+            {
+              "id": "22.1",
+              "title": "crypto/rand",
+              "group": "Xesh va tasodifiylik",
+              "since": null
+            },
+            {
+              "id": "22.2",
+              "title": "crypto/sha256",
+              "group": "Xesh va tasodifiylik",
+              "since": null
+            },
+            {
+              "id": "22.3",
+              "title": "crypto/sha3",
+              "group": "Xesh va tasodifiylik",
+              "since": "1.24"
+            },
+            {
+              "id": "22.4",
+              "title": "crypto/hmac",
+              "group": "Xesh va tasodifiylik",
+              "since": null
+            },
+            {
+              "id": "22.5",
+              "title": "crypto/subtle",
+              "group": "Xesh va tasodifiylik",
+              "since": null
+            },
+            {
+              "id": "22.6",
+              "title": "crypto/aes",
+              "group": "Simmetrik shifrlash va KDF",
+              "since": null
+            },
+            {
+              "id": "22.7",
+              "title": "crypto/cipher (GCM, CTR)",
+              "group": "Simmetrik shifrlash va KDF",
+              "since": null
+            },
+            {
+              "id": "22.8",
+              "title": "crypto/hkdf",
+              "group": "Simmetrik shifrlash va KDF",
+              "since": "1.24"
+            },
+            {
+              "id": "22.9",
+              "title": "crypto/pbkdf2",
+              "group": "Simmetrik shifrlash va KDF",
+              "since": "1.24"
+            },
+            {
+              "id": "22.10",
+              "title": "crypto/rsa",
+              "group": "Asimmetrik",
+              "since": null
+            },
+            {
+              "id": "22.11",
+              "title": "crypto/ecdsa",
+              "group": "Asimmetrik",
+              "since": null
+            },
+            {
+              "id": "22.12",
+              "title": "crypto/ed25519",
+              "group": "Asimmetrik",
+              "since": null
+            },
+            {
+              "id": "22.13",
+              "title": "crypto/ecdh",
+              "group": "Asimmetrik",
+              "since": null
+            },
+            {
+              "id": "22.14",
+              "title": "crypto/mlkem",
+              "group": "Postkvant",
+              "since": "1.24"
+            },
+            {
+              "id": "22.15",
+              "title": "crypto/hpke (postkvant gibrid KEM bilan)",
+              "group": "Postkvant",
+              "since": "1.26"
+            },
+            {
+              "id": "22.16",
+              "title": "crypto/mldsa",
+              "group": "Postkvant",
+              "since": "1.27"
+            },
+            {
+              "id": "22.17",
+              "title": "crypto/tls",
+              "group": "Protokol va sertifikat",
+              "since": null
+            },
+            {
+              "id": "22.18",
+              "title": "crypto/x509",
+              "group": "Protokol va sertifikat",
+              "since": null
+            },
+            {
+              "id": "22.19",
+              "title": "FIPS 140-3 rejimi",
+              "group": "Protokol va sertifikat",
+              "since": "1.24"
+            },
+            {
+              "id": "22.20",
+              "title": "bcrypt",
+              "group": "golang.org/x/crypto",
+              "since": null
+            },
+            {
+              "id": "22.21",
+              "title": "argon2",
+              "group": "golang.org/x/crypto",
+              "since": null
+            },
+            {
+              "id": "22.22",
+              "title": "chacha20poly1305",
+              "group": "golang.org/x/crypto",
+              "since": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "title": "Vositalar va sifat",
+      "sections": [
+        {
+          "id": 23,
+          "title": "Modullar va toolchain",
+          "topics": [
+            {
+              "id": "23.1",
+              "title": "go.mod",
+              "group": "Modul fayllari",
+              "since": null
+            },
+            {
+              "id": "23.2",
+              "title": "go.sum",
+              "group": "Modul fayllari",
+              "since": null
+            },
+            {
+              "id": "23.3",
+              "title": "go.work (workspaces)",
+              "group": "Modul fayllari",
+              "since": "1.18"
+            },
+            {
+              "id": "23.4",
+              "title": "init",
+              "group": "go mod",
+              "since": null
+            },
+            {
+              "id": "23.5",
+              "title": "tidy",
+              "group": "go mod",
+              "since": null
+            },
+            {
+              "id": "23.6",
+              "title": "vendor",
+              "group": "go mod",
+              "since": null
+            },
+            {
+              "id": "23.7",
+              "title": "download",
+              "group": "go mod",
+              "since": null
+            },
+            {
+              "id": "23.8",
+              "title": "why",
+              "group": "go mod",
+              "since": null
+            },
+            {
+              "id": "23.9",
+              "title": "graph",
+              "group": "go mod",
+              "since": null
+            },
+            {
+              "id": "23.10",
+              "title": "replace",
+              "group": "go.mod direktivalari",
+              "since": null
+            },
+            {
+              "id": "23.11",
+              "title": "exclude",
+              "group": "go.mod direktivalari",
+              "since": null
+            },
+            {
+              "id": "23.12",
+              "title": "retract",
+              "group": "go.mod direktivalari",
+              "since": null
+            },
+            {
+              "id": "23.13",
+              "title": "tool",
+              "group": "go.mod direktivalari",
+              "since": "1.24"
+            },
+            {
+              "id": "23.14",
+              "title": "toolchain",
+              "group": "go.mod direktivalari",
+              "since": "1.21"
+            },
+            {
+              "id": "23.15",
+              "title": "Semantic versioning",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.16",
+              "title": "/v2 import yo'llari",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.17",
+              "title": "Minimal version selection",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.18",
+              "title": "internal/ paketlar",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.19",
+              "title": "Vendoring",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.20",
+              "title": "GOPROXY",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.21",
+              "title": "GOPRIVATE",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.22",
+              "title": "GOSUMDB",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "23.23",
+              "title": "Cross-compilation (GOOS, GOARCH)",
+              "group": "Build",
+              "since": null
+            },
+            {
+              "id": "23.24",
+              "title": "Build taglar",
+              "group": "Build",
+              "since": null
+            },
+            {
+              "id": "23.25",
+              "title": "-ldflags",
+              "group": "Build",
+              "since": null
+            },
+            {
+              "id": "23.26",
+              "title": "WebAssembly",
+              "group": "Build",
+              "since": null
+            },
+            {
+              "id": "23.27",
+              "title": "go vet",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.28",
+              "title": "go fix",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.29",
+              "title": "go doc",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.30",
+              "title": "go generate",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.31",
+              "title": "go tool",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.32",
+              "title": "gopls",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.33",
+              "title": "staticcheck",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.34",
+              "title": "golangci-lint",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.35",
+              "title": "govulncheck",
+              "group": "Vositalar",
+              "since": null
+            },
+            {
+              "id": "23.36",
+              "title": "Delve",
+              "group": "Vositalar",
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "title": "Test va unumdorlik",
+          "topics": [
+            {
+              "id": "24.1",
+              "title": "testing",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.2",
+              "title": "Table-driven test",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.3",
+              "title": "Subtest",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.4",
+              "title": "t.Parallel",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.5",
+              "title": "t.Cleanup",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.6",
+              "title": "t.Helper",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.7",
+              "title": "TestMain",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.8",
+              "title": "Fuzzing",
+              "group": "Test",
+              "since": "1.18"
+            },
+            {
+              "id": "24.9",
+              "title": "Example testlar",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.10",
+              "title": "Coverage",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.11",
+              "title": "Golden fayllar",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.12",
+              "title": "httptest",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.13",
+              "title": "testing/synctest",
+              "group": "Test",
+              "since": "1.25"
+            },
+            {
+              "id": "24.14",
+              "title": "testing/fstest",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.15",
+              "title": "Mock, stub, fake",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.16",
+              "title": "testify",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.17",
+              "title": "gomock",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.18",
+              "title": "testcontainers",
+              "group": "Test",
+              "since": null
+            },
+            {
+              "id": "24.19",
+              "title": "b.Loop",
+              "group": "Benchmark",
+              "since": "1.24"
+            },
+            {
+              "id": "24.20",
+              "title": "-benchmem",
+              "group": "Benchmark",
+              "since": null
+            },
+            {
+              "id": "24.21",
+              "title": "benchstat",
+              "group": "Benchmark",
+              "since": null
+            },
+            {
+              "id": "24.22",
+              "title": "pprof: CPU",
+              "group": "Profiling",
+              "since": null
+            },
+            {
+              "id": "24.23",
+              "title": "pprof: heap",
+              "group": "Profiling",
+              "since": null
+            },
+            {
+              "id": "24.24",
+              "title": "pprof: block",
+              "group": "Profiling",
+              "since": null
+            },
+            {
+              "id": "24.25",
+              "title": "pprof: mutex",
+              "group": "Profiling",
+              "since": null
+            },
+            {
+              "id": "24.26",
+              "title": "pprof: goroutine",
+              "group": "Profiling",
+              "since": null
+            },
+            {
+              "id": "24.27",
+              "title": "pprof: goroutineleak",
+              "group": "Profiling",
+              "since": "1.27"
+            },
+            {
+              "id": "24.28",
+              "title": "go tool trace",
+              "group": "Profiling",
+              "since": null
+            },
+            {
+              "id": "24.29",
+              "title": "Flight recorder",
+              "group": "Profiling",
+              "since": "1.25"
+            },
+            {
+              "id": "24.30",
+              "title": "PGO",
+              "group": "Optimallashtirish",
+              "since": "1.21"
+            },
+            {
+              "id": "24.31",
+              "title": "Allokatsiyani kamaytirish",
+              "group": "Optimallashtirish",
+              "since": null
+            },
+            {
+              "id": "24.32",
+              "title": "sync.Pool bilan qayta ishlatish",
+              "group": "Optimallashtirish",
+              "since": null
+            },
+            {
+              "id": "24.33",
+              "title": "Oldindan cap berish",
+              "group": "Optimallashtirish",
+              "since": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "title": "Backend amaliyoti",
+      "sections": [
+        {
+          "id": 25,
+          "title": "Web va API",
+          "topics": [
+            {
+              "id": "25.1",
+              "title": "http.Handler",
+              "group": "net/http",
+              "since": null
+            },
+            {
+              "id": "25.2",
+              "title": "ServeMux patternlari",
+              "group": "net/http",
+              "since": "1.22"
+            },
+            {
+              "id": "25.3",
+              "title": "Middleware",
+              "group": "net/http",
+              "since": null
+            },
+            {
+              "id": "25.4",
+              "title": "http.Server timeout'lari",
+              "group": "net/http",
+              "since": null
+            },
+            {
+              "id": "25.5",
+              "title": "http.Client",
+              "group": "net/http",
+              "since": null
+            },
+            {
+              "id": "25.6",
+              "title": "http.Transport",
+              "group": "net/http",
+              "since": null
+            },
+            {
+              "id": "25.7",
+              "title": "Connection pooling",
+              "group": "net/http",
+              "since": null
+            },
+            {
+              "id": "25.8",
+              "title": "REST",
+              "group": "API dizayni",
+              "since": null
+            },
+            {
+              "id": "25.9",
+              "title": "Validatsiya",
+              "group": "API dizayni",
+              "since": null
+            },
+            {
+              "id": "25.10",
+              "title": "Pagination",
+              "group": "API dizayni",
+              "since": null
+            },
+            {
+              "id": "25.11",
+              "title": "API versiyalash",
+              "group": "API dizayni",
+              "since": null
+            },
+            {
+              "id": "25.12",
+              "title": "OpenAPI",
+              "group": "API dizayni",
+              "since": null
+            },
+            {
+              "id": "25.13",
+              "title": "chi",
+              "group": "Frameworklar",
+              "since": null
+            },
+            {
+              "id": "25.14",
+              "title": "Gin",
+              "group": "Frameworklar",
+              "since": null
+            },
+            {
+              "id": "25.15",
+              "title": "Echo",
+              "group": "Frameworklar",
+              "since": null
+            },
+            {
+              "id": "25.16",
+              "title": "Fiber",
+              "group": "Frameworklar",
+              "since": null
+            },
+            {
+              "id": "25.17",
+              "title": "WebSocket",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.18",
+              "title": "SSE",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.19",
+              "title": "HTTP/2",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.20",
+              "title": "HTTP/3",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.21",
+              "title": "gRPC",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.22",
+              "title": "Protocol Buffers",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.23",
+              "title": "GraphQL",
+              "group": "Protokollar",
+              "since": null
+            },
+            {
+              "id": "25.24",
+              "title": "Session",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            },
+            {
+              "id": "25.25",
+              "title": "JWT",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            },
+            {
+              "id": "25.26",
+              "title": "OAuth2",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            },
+            {
+              "id": "25.27",
+              "title": "RBAC",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            },
+            {
+              "id": "25.28",
+              "title": "CORS",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            },
+            {
+              "id": "25.29",
+              "title": "CSRF",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            },
+            {
+              "id": "25.30",
+              "title": "Rate limiting",
+              "group": "Autentifikatsiya va himoya",
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "title": "Ma'lumotlar va xabarlar",
+          "topics": [
+            {
+              "id": "26.1",
+              "title": "database/sql bilan ishlash",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.2",
+              "title": "pgx",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.3",
+              "title": "Connection pool",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.4",
+              "title": "Tranzaksiya",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.5",
+              "title": "Prepared statement",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.6",
+              "title": "sqlc",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.7",
+              "title": "sqlx",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.8",
+              "title": "GORM",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.9",
+              "title": "Ent",
+              "group": "SQL",
+              "since": null
+            },
+            {
+              "id": "26.10",
+              "title": "goose",
+              "group": "Migratsiya",
+              "since": null
+            },
+            {
+              "id": "26.11",
+              "title": "golang-migrate",
+              "group": "Migratsiya",
+              "since": null
+            },
+            {
+              "id": "26.12",
+              "title": "Redis",
+              "group": "NoSQL va kesh",
+              "since": null
+            },
+            {
+              "id": "26.13",
+              "title": "MongoDB",
+              "group": "NoSQL va kesh",
+              "since": null
+            },
+            {
+              "id": "26.14",
+              "title": "Keshlash strategiyalari",
+              "group": "NoSQL va kesh",
+              "since": null
+            },
+            {
+              "id": "26.15",
+              "title": "Kafka",
+              "group": "Xabar brokerlari",
+              "since": null
+            },
+            {
+              "id": "26.16",
+              "title": "RabbitMQ",
+              "group": "Xabar brokerlari",
+              "since": null
+            },
+            {
+              "id": "26.17",
+              "title": "NATS",
+              "group": "Xabar brokerlari",
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "title": "Arxitektura va patternlar",
+          "topics": [
+            {
+              "id": "27.1",
+              "title": "Loyiha tuzilishi: cmd/, internal/",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "27.2",
+              "title": "Paket nomlash",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "27.3",
+              "title": "Dependency injection",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "27.4",
+              "title": "Wire",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "27.5",
+              "title": "Fx",
+              "group": null,
+              "since": null
+            },
+            {
+              "id": "27.6",
+              "title": "Clean arxitektura",
+              "group": "Arxitektura",
+              "since": null
+            },
+            {
+              "id": "27.7",
+              "title": "Hexagonal arxitektura",
+              "group": "Arxitektura",
+              "since": null
+            },
+            {
+              "id": "27.8",
+              "title": "DDD",
+              "group": "Arxitektura",
+              "since": null
+            },
+            {
+              "id": "27.9",
+              "title": "Repository",
+              "group": "Arxitektura",
+              "since": null
+            },
+            {
+              "id": "27.10",
+              "title": "Service layer",
+              "group": "Arxitektura",
+              "since": null
+            },
+            {
+              "id": "27.11",
+              "title": "Functional options",
+              "group": "Dizayn patternlari",
+              "since": null
+            },
+            {
+              "id": "27.12",
+              "title": "Builder",
+              "group": "Dizayn patternlari",
+              "since": null
+            },
+            {
+              "id": "27.13",
+              "title": "Factory",
+              "group": "Dizayn patternlari",
+              "since": null
+            },
+            {
+              "id": "27.14",
+              "title": "Strategy",
+              "group": "Dizayn patternlari",
+              "since": null
+            },
+            {
+              "id": "27.15",
+              "title": "Decorator",
+              "group": "Dizayn patternlari",
+              "since": null
+            },
+            {
+              "id": "27.16",
+              "title": "Adapter",
+              "group": "Dizayn patternlari",
+              "since": null
+            },
+            {
+              "id": "27.17",
+              "title": "Mikroservis arxitekturasi",
+              "group": "Mikroservislar",
+              "since": null
+            },
+            {
+              "id": "27.18",
+              "title": "Saga",
+              "group": "Mikroservislar",
+              "since": null
+            },
+            {
+              "id": "27.19",
+              "title": "Outbox",
+              "group": "Mikroservislar",
+              "since": null
+            },
+            {
+              "id": "27.20",
+              "title": "Circuit breaker",
+              "group": "Mikroservislar",
+              "since": null
+            },
+            {
+              "id": "27.21",
+              "title": "Retry",
+              "group": "Mikroservislar",
+              "since": null
+            },
+            {
+              "id": "27.22",
+              "title": "Idempotency",
+              "group": "Mikroservislar",
+              "since": null
+            },
+            {
+              "id": "27.23",
+              "title": "Effective Go",
+              "group": "Uslub",
+              "since": null
+            },
+            {
+              "id": "27.24",
+              "title": "Go Proverbs",
+              "group": "Uslub",
+              "since": null
+            },
+            {
+              "id": "27.25",
+              "title": "Code Review Comments",
+              "group": "Uslub",
+              "since": null
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "title": "Production",
+          "topics": [
+            {
+              "id": "28.1",
+              "title": "Env o'zgaruvchilari",
+              "group": "Konfiguratsiya",
+              "since": null
+            },
+            {
+              "id": "28.2",
+              "title": "viper",
+              "group": "Konfiguratsiya",
+              "since": null
+            },
+            {
+              "id": "28.3",
+              "title": "Secrets",
+              "group": "Konfiguratsiya",
+              "since": null
+            },
+            {
+              "id": "28.4",
+              "title": "Strukturali log",
+              "group": "Kuzatuv",
+              "since": null
+            },
+            {
+              "id": "28.5",
+              "title": "Prometheus",
+              "group": "Kuzatuv",
+              "since": null
+            },
+            {
+              "id": "28.6",
+              "title": "OpenTelemetry",
+              "group": "Kuzatuv",
+              "since": null
+            },
+            {
+              "id": "28.7",
+              "title": "Health check",
+              "group": "Kuzatuv",
+              "since": null
+            },
+            {
+              "id": "28.8",
+              "title": "Docker multi-stage build",
+              "group": "Deploy",
+              "since": null
+            },
+            {
+              "id": "28.9",
+              "title": "Distroless / scratch image",
+              "group": "Deploy",
+              "since": null
+            },
+            {
+              "id": "28.10",
+              "title": "Kubernetes",
+              "group": "Deploy",
+              "since": null
+            },
+            {
+              "id": "28.11",
+              "title": "CI/CD",
+              "group": "Deploy",
+              "since": null
+            },
+            {
+              "id": "28.12",
+              "title": "GoReleaser",
+              "group": "Deploy",
+              "since": null
+            },
+            {
+              "id": "28.13",
+              "title": "cobra",
+              "group": "CLI",
+              "since": null
+            },
+            {
+              "id": "28.14",
+              "title": "bubbletea",
+              "group": "CLI",
+              "since": null
+            },
+            {
+              "id": "28.15",
+              "title": "SQL injection",
+              "group": "Xavfsizlik",
+              "since": null
+            },
+            {
+              "id": "28.16",
+              "title": "Input validatsiya",
+              "group": "Xavfsizlik",
+              "since": null
+            },
+            {
+              "id": "28.17",
+              "title": "Bog'liqliklar auditi",
+              "group": "Xavfsizlik",
+              "since": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

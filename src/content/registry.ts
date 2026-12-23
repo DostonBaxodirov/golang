@@ -1,0 +1,16 @@
+import type { TopicModule } from "./types";
+
+/**
+ * Yozib bo'lingan mavzular ro'yxati.
+ * Kalit — slug ("1.1" -> "1-1"), qiymat — lazy import.
+ * Yangi mavzu yozilganda shu yerga bitta qator qo'shiladi.
+ */
+export const registry: Record<string, () => Promise<TopicModule>> = {
+  "1-1": () => import("./topics/1-1"),
+  "1-2": () => import("./topics/1-2"),
+  "1-3": () => import("./topics/1-3"),
+  "1-4": () => import("./topics/1-4"),
+};
+
+export const isWritten = (slug: string) => slug in registry;
+export const writtenSlugs = () => Object.keys(registry);

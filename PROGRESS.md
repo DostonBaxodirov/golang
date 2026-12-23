@@ -1,0 +1,135 @@
+# Go Academy — loyiha talablari va holat
+
+> **Har bir session boshida shu faylni o'qing. Session oxirida "Joriy holat" va "Session jurnali" bo'limlarini yangilang.**
+
+---
+
+## 1. Maqsad
+
+`../Subjects/go_full.json` dagi **558 ta mavzu** (28 bo'lim, 7 qism, Go 1.27) bo'yicha o'zbek tilidagi
+interaktiv o'quv platformasi. Kursni tugatgan o'quvchi **Senior Go developer** darajasiga chiqishi kerak.
+
+Yondashuv: **professional Go developer + tajribali o'qituvchi**. Faqat to'g'ri, ishlaydigan, zamonaviy (Go 1.27)
+kod; "nima" bilan birga "nima uchun" va "qachon ishlatmaslik kerak" ham tushuntiriladi.
+
+## 2. Asosiy qoidalar
+
+1. **Bitta task = bitta mavzu.** Har bir sessionda faqat **1 ta** mavzu (curriculum.json'dagi bitta `id`) yoziladi,
+   lekin batafsil va chuqur.
+2. Mavzular **ketma-ket** yoziladi (1.1 → 1.2 → … → 28.17). Tartib o'zgarsa, sababi jurnalga yoziladi.
+3. Til — **o'zbek (lotin)**. Texnik atamalar inglizcha qoldiriladi (goroutine, slice, interface…), birinchi
+   uchraganda izohlanadi.
+4. Har bir kod misoli **kompilyatsiya bo'ladigan va ishlaydigan** bo'lishi kerak; `output` maydonida haqiqiy natija.
+   Iloji bo'lsa `go run` / `go vet` bilan tekshiriladi.
+5. Mavzu boshqa mavzuga tayansa — `prerequisites` ga yoziladi va matnda havola beriladi.
+6. Hali o'tilmagan tushunchani ishlatish kerak bo'lsa — qisqa izoh + "keyingi darsda batafsil" deb belgilanadi.
+
+## 3. Har bir dars tuzilishi (majburiy shablon)
+
+Shablon fayl: `src/content/topics/_TEMPLATE.tsx`. Bo'limlar (mavzuga mos kelmaganini qisqartirish mumkin, lekin
+★ belgililari doim bo'ladi):
+
+| # | Bo'lim | Komponent | Mazmuni |
+|---|--------|-----------|---------|
+| 1 ★ | Nima uchun kerak? | `Section` | Muammo / motivatsiya — bu tushunchasiz nima qiyin bo'lardi |
+| 2 ★ | Hayotiy o'xshatish | `Callout type="analogy"` | Kundalik hayotdan tushunarli misol |
+| 3 ★ | Nazariya (maydalab) | `Section`, `h3` | Tushuncha qismlarga bo'lib, oddiydan murakkabga |
+| 4 ★ | Vizualizatsiya / animatsiya | `StepPlayer`, `Terminal`, maxsus SVG/motion | Jarayonni ko'z bilan ko'rsatish |
+| 5 ★ | Kod misollari | `CodeBlock` (+`output`, `highlight`) | Kamida 3 ta: oddiy → o'rta → real loyiha |
+| 6 | Under the hood | `Callout type="senior"` | Runtime/kompilyator darajasida qanday ishlaydi |
+| 7 ★ | Ishlatilish o'rinlari | `UseCases` | Real loyihalarda qayerda qo'llanadi |
+| 8 ★ | Best practices | `DoDont` | Yomon vs yaxshi kod, sabablari bilan |
+| 9 ★ | Keng tarqalgan xatolar | `Callout type="warning/danger"` | Pitfall'lar va ulardan qochish |
+| 10 | Taqqoslash | `Compare` | Boshqa tillar yoki muqobil yondashuvlar bilan |
+| 11 ★ | Intervyu savollari | `Interview` | 3–6 ta savol + namunaviy javob |
+| 12 ★ | Test (quiz) | `Quiz` | 4–6 ta savol, har biri izoh bilan |
+| 13 ★ | Amaliy mashq | `Exercise` | 1–3 ta mashq, yechimi bilan |
+| 14 ★ | Xulosa | `KeyPoints` | 5–8 ta asosiy fikr |
+
+Sifat mezoni: o'quvchi faqat shu darsni o'qib, mavzuni **intervyuda tushuntirib bera oladigan** va
+**production kodda to'g'ri qo'llay oladigan** bo'lishi kerak.
+
+## 4. Texnik arxitektura
+
+- **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · `motion` (animatsiya)
+  · `shiki` (server-side syntax highlight) · `lucide-react` (ikonlar).
+- **Muhim:** Next.js 16 da API'lar o'zgargan (`params` — Promise, `PageProps<'/route'>` helper).
+  Kod yozishdan oldin `node_modules/next/dist/docs/` ga qarang (AGENTS.md).
+- **`cacheComponents: true` yoqilgan** — bunga bog'liq qoidalar:
+  - `dynamicParams` ishlatib bo'lmaydi; noto'g'ri slug `notFound()` bilan ushlanadi.
+  - `params` faqat `<Suspense>` ichidagi bola komponentda `await` qilinadi (sahifalarda shunday qilingan).
+  - Vaqt/tasodifga bog'liq kutubxona chaqiruvlari `"use cache"` funksiyaga o'raladi (masalan `src/lib/highlight.ts` — shiki).
+  - Mavzu fayllarida `Date.now()`, `Math.random()` kabi narsalarni server komponentda ishlatmang.
+- **Ma'lumot:** `../Subjects/go_full.json` — manba. `npm run sync:curriculum` uni `src/data/curriculum.json` ga
+  nusxalaydi. Ilova faqat `src/data/curriculum.json` ni o'qiydi.
+- **Routing:**
+  - `/` — bosh sahifa, o'quv yo'li
+  - `/section/[id]` — bo'lim sahifasi (mavzular ro'yxati, group bo'yicha)
+  - `/learn/[slug]` — dars sahifasi. Slug: `"1.10"` → `"1-10"`. Barcha 558 sahifa statik generatsiya qilinadi.
+    Yozilmagan mavzu "tayyorlanmoqda" ko'rinishida chiqadi.
+- **Kontent:**
+  - Har bir mavzu — `src/content/topics/<slug>.tsx` (masalan `1-1.tsx`). Server komponent.
+  - Fayl `export const meta: TopicMeta` va `export default function` eksport qiladi.
+  - Yozilgach `src/content/registry.ts` ga bitta qator qo'shiladi: `"1-1": () => import("./topics/1-1"),`
+  - Komponentlar faqat `@/components/lesson` dan import qilinadi.
+  - Mavzuga xos murakkab animatsiya kerak bo'lsa: `src/components/viz/<slug>-<nom>.tsx` ("use client").
+- **Komponentlar** (`src/components/lesson`): `Section`, `CodeBlock`, `Callout` (info/tip/warning/danger/senior/analogy),
+  `DoDont`, `KeyPoints`, `UseCases`, `Compare`, `Quiz`, `Exercise`, `Interview`, `StepPlayer`, `Terminal`, `FadeIn`.
+- **Lint:** `src/content/**` va `src/components/viz/**` da JSX matnidagi `'` ni escape qilish shart emas.
+  Lekin matndagi `{` `}` ni `{"{ ... }"}` ko'rinishida yozing.
+- **Dev server:** foydalanuvchi odatda `npm run dev` ni 3000-portda ochiq qoldiradi — Next bitta loyihada ikkinchi dev serverga ruxsat bermaydi, shuning uchun tekshiruvni o'sha serverda qiling (uni to'xtatmang). 3123-port boshqa loyihaniki.
+- **Ichki havolalar:** matnda `<a href="/learn/...">` lint xatosi beradi — `import Link from "next/link"` va `<Link href="/learn/1-4">`.
+- **JSX matnida `//`:** `<code>//go:debug</code>` lint xatosi beradi — `<code>{"//go:debug"}</code>` deb yozing.
+- **Progress:** o'quvchining tugatgan mavzulari `localStorage` da (`src/lib/progress.ts`); sidebar va header'da ko'rinadi.
+
+### Buyruqlar
+
+```bash
+cd go-academy
+npm run dev               # http://localhost:3000
+npm run build             # production build (558 statik sahifa)
+npm run lint && npm run typecheck
+npm run sync:curriculum   # Subjects/go_full.json o'zgarsa
+```
+
+### Yangi mavzu yozish tartibi (har session)
+
+1. Shu fayldan "Keyingi mavzu" ni aniqlash.
+2. `src/content/topics/_TEMPLATE.tsx` dan nusxa → `src/content/topics/<slug>.tsx`.
+3. Kontentni yozish (3-bo'limdagi shablon bo'yicha). Go kodlarini iloji bo'lsa `go run` bilan tekshirish.
+4. `registry.ts` ga qo'shish.
+5. `npm run typecheck && npm run lint` (kerak bo'lsa `npm run build`).
+6. Shu fayldagi **Joriy holat** va **Session jurnali** ni yangilash.
+
+---
+
+## 5. Joriy holat
+
+| Ko'rsatkich | Qiymat |
+|-------------|--------|
+| Tayyor mavzular | **4 / 558** |
+| Oxirgi yozilgan mavzu | 1.4 — GOROOT |
+| **Keyingi mavzu** | **1.5 — GOPATH** (`src/content/topics/1-5.tsx`) |
+| Joriy qism / bo'lim | 1-qism "Til asoslari" → 1-bo'lim "Kirish va muhit" (4/19) |
+
+### Qismlar bo'yicha progress
+
+| Qism | Bo'limlar | Mavzular | Tayyor |
+|------|-----------|----------|--------|
+| 1. Til asoslari | 1–7 | 112 | 4 |
+| 2. Murakkab turlar | 8–15 | 95 | 0 |
+| 3. Concurrency | 16–18 | 56 | 0 |
+| 4. Runtime va ichki tuzilish | 19–20 | 45 | 0 |
+| 5. Standart kutubxona | 21–22 | 92 | 0 |
+| 6. Vositalar va sifat | 23–24 | 69 | 0 |
+| 7. Backend amaliyoti | 25–28 | 89 | 0 |
+
+## 6. Session jurnali
+
+| # | Sana | Bajarilgan ish | Izoh |
+|---|------|----------------|------|
+| 1 | 2026-12-23 | Setup: Next.js 16 + TS loyiha, curriculum ma'lumot qatlami, layout (sidebar, qidiruv, progress, TOC), dars komponentlari kutubxonasi, 558 ta statik dars sahifasi, PROGRESS.md | Kontent hali yo'q |
+| 2 | 2026-12-23 | **1.1 Go tarixi va falsafasi** — 15 bo'lim; viz: `1-1-timeline` (interaktiv tarix), `1-1-concurrency-race` (ketma-ket vs goroutine), `1-1-go-dna` (ildizlar), `1-1-proverbs` (aylanuvchi kartalar) | 7 ta Go misoli Go 1.26 da `go run`/`go vet` bilan tekshirildi. Kontent fayllarida `react/no-unescaped-entities` o'chirildi (o', g' uchun) |
+| 3 | 2026-12-23 | **1.2 Go 1 moslik va'dasi** — 15 bo'lim; viz: `1-2-version-runner` (bir kod turli versiyalarda), `1-2-godebug-resolver` (GODEBUG qatlamlari simulyatori) | Barcha holatlar Go 1.26 da tekshirildi: loopvar (go 1.21 vs 1.22), panicnil 4 qatlam ustuvorligi (`//go:debug` > go.mod godebug), kalitsiz literal sinishi, embedding ambiguous selector, forward compat xatosi. Topilma: vet `image/color.RGBA` uchun ogohlantirmaydi (istisno ro'yxati); `x509sha1` Go 1.24 da olib tashlangan |
+| 4 | 2026-12-23 | **1.3 Go'ni o'rnatish** — 16 bo'lim (distributiv tuzilishi, 3 OS bo'yicha o'rnatish, tekshirish, yangilash/o'chirish, golang.org/dl, GOTOOLCHAIN asoslari, CI/Docker); viz: `1-3-toolchain-picker` (go.mod go/toolchain + GOTOOLCHAIN → qaysi toolchain ishlaydi) | Go 1.26.0 + keshdagi 1.25.5/1.27.4 toolchain'larda tekshirildi: auto/local/goX.Y.Z xatti-harakati va xato matnlari, toolchain qatori faqat minimum. Topilmalar: `go run` bolaga `$GOROOT/bin` ni PATH boshiga qo'shadi; Go 1.25+ distributivida pprof/trace/nm yo'q (talab bo'yicha quriladi); `go mod init` yozadigan `go` qatori toolchain'ga bog'liq (1.26.0 → `go 1.25.0`, 1.27.4 → `go 1.27.4`). GOROOT/GOPATH/GOBIN/go env faqat qisqa eslatildi — 1.4–1.7 da batafsil |
+| 5 | 2026-12-23 | **1.4 GOROOT** — 14 bo'lim (GOROOT ta'rifi, GOROOT/GOPATH/GOMODCACHE/GOBIN/GOTOOLDIR farqi, findGOROOT algoritmi, har bir toolchain'ning o'z GOROOT'i, runtime.GOROOT() deprecated, -trimpath, time/tzdata); viz: `1-4-goroot-resolver` (5 senariy: oddiy, symlink, ko'chirilgan, GOROOT=/nope, versiya nomuvofiqligi), `1-4-goroot-explorer` (GOROOT papkalari bo'ylab interaktiv) | Algoritm `src/cmd/go/internal/cfg/cfg.go` dan o'qildi (env tekshiruvsiz → exe/../.. da `pkg/tool` → symlink → build yo'li). Go 1.26 da tekshirildi: ko'chirilgan nusxa ishlaydi; `GOROOT=/nope` → cannot find GOROOT; `GOROOT=/tmp` → `package fmt is not in std`; boshqa versiya GOROOT → `compile: version ... does not match`; GOPATH=GOROOT ogohlantirishi; -trimpath bilan `runtime.GOROOT()`="" va stack trace'da qisqa yo'llar; bwrap'da (scratch o'xshash) tzdata'siz `unknown time zone`, `-tags timetzdata` bilan ishlaydi. Misollardagi ba'zi yo'llar (`/opt/go`, `/home/ci-runner`) scratchpad yo'llari o'rniga qo'yilgan |

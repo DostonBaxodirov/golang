@@ -1,69 +1,81 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Code2, Layers, Sparkles } from "lucide-react";
+import { FadeIn } from "@/components/anim/FadeIn";
+import { isWritten } from "@/content/registry";
+import { curriculum, toSlug, topics } from "@/lib/curriculum";
 
 export default function Home() {
+  const first = topics[0];
+  const writtenCount = topics.filter((t) => isWritten(t.slug)).length;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="mx-auto max-w-6xl px-6 py-12">
+      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-go/20 via-[#0b1220] to-[#07090d] p-10 md:p-14">
+        <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-go/20 blur-3xl" />
+        <FadeIn>
+          <span className="inline-flex items-center gap-2 rounded-full border border-go/30 bg-go/10 px-3 py-1 text-xs text-go">
+            <Sparkles size={13} /> Go {curriculum.version} · {curriculum.total_topics} mavzu · {curriculum.total_sections} bo&apos;lim
+          </span>
+          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
+            Noldan <span className="text-go">Senior Go</span> developergacha
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">
+            Har bir mavzu alohida dars: hayotiy o&apos;xshatishlar, ishlaydigan kod misollari, animatsion vizualizatsiyalar,
+            &quot;under the hood&quot; tahlil, best practice&apos;lar, intervyu savollari va amaliy mashqlar.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={`/learn/${first.slug}`} className="inline-flex items-center gap-2 rounded-xl bg-go px-5 py-3 font-semibold text-black transition hover:brightness-110">
+              O&apos;rganishni boshlash <ArrowRight size={18} />
+            </Link>
+            <span className="inline-flex items-center rounded-xl border border-white/10 px-4 py-3 text-sm text-zinc-400">
+              Tayyor darslar: <b className="ml-1 text-white">{writtenCount}</b>&nbsp;/ {topics.length}
+            </span>
+          </div>
+        </FadeIn>
+      </section>
+
+      <section className="mt-10 grid gap-4 md:grid-cols-3">
+        {[
+          { icon: BookOpen, t: "Maydalab tushuntirish", d: "Har bir darsda faqat bitta tushuncha — chuqur va to'liq." },
+          { icon: Code2, t: "Real kod", d: "Har bir misol ishlaydi va natijasi ko'rsatilgan." },
+          { icon: Layers, t: "Senior daraja", d: "Runtime, xotira, concurrency va production amaliyoti." },
+        ].map(({ icon: Icon, t, d }, i) => (
+          <FadeIn key={t} delay={i * 0.08}>
+            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+              <Icon className="mb-3 text-go" size={22} />
+              <div className="font-semibold text-white">{t}</div>
+              <div className="mt-1 text-sm text-zinc-400">{d}</div>
+            </div>
+          </FadeIn>
+        ))}
+      </section>
+
+      <h2 className="mb-5 mt-14 text-2xl font-bold text-white">O&apos;quv yo&apos;li</h2>
+      <div className="space-y-8">
+        {curriculum.parts.map((p) => (
+          <FadeIn key={p.part}>
+            <div>
+              <div className="mb-3 flex items-baseline gap-3">
+                <span className="font-mono text-sm text-go">{String(p.part).padStart(2, "0")}</span>
+                <h3 className="text-lg font-semibold text-white">{p.title}</h3>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {p.sections.map((s) => (
+                  <Link key={s.id} href={`/section/${s.id}`} className="group rounded-xl border border-white/10 bg-white/[0.02] p-4 transition hover:-translate-y-0.5 hover:border-go/40 hover:bg-white/[0.04]">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-zinc-500">{s.id}-bo&apos;lim</span>
+                      <span className="text-xs text-zinc-600">{s.topics.length} mavzu</span>
+                    </div>
+                    <div className="mt-1 font-medium text-zinc-100 group-hover:text-go">{s.title}</div>
+                    <div className="mt-2 line-clamp-2 text-xs text-zinc-500">{s.topics.slice(0, 5).map((t) => t.title).join(" · ")}</div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+      <p className="mt-16 text-center text-xs text-zinc-600">Boshlash: <Link className="text-go" href={`/learn/${toSlug("1.1")}`}>1.1 Go tarixi va falsafasi</Link></p>
+    </main>
   );
 }
