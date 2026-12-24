@@ -107,16 +107,16 @@ npm run sync:curriculum   # Subjects/go_full.json o'zgarsa
 
 | Ko'rsatkich | Qiymat |
 |-------------|--------|
-| Tayyor mavzular | **5 / 558** |
-| Oxirgi yozilgan mavzu | 1.5 — GOPATH |
-| **Keyingi mavzu** | **1.6 — GOBIN** (`src/content/topics/1-6.tsx`) |
-| Joriy qism / bo'lim | 1-qism "Til asoslari" → 1-bo'lim "Kirish va muhit" (5/19) |
+| Tayyor mavzular | **6 / 558** |
+| Oxirgi yozilgan mavzu | 1.6 — GOBIN |
+| **Keyingi mavzu** | **1.7 — go env** (`src/content/topics/1-7.tsx`) |
+| Joriy qism / bo'lim | 1-qism "Til asoslari" → 1-bo'lim "Kirish va muhit" (6/19) |
 
 ### Qismlar bo'yicha progress
 
 | Qism | Bo'limlar | Mavzular | Tayyor |
 |------|-----------|----------|--------|
-| 1. Til asoslari | 1–7 | 112 | 5 |
+| 1. Til asoslari | 1–7 | 112 | 6 |
 | 2. Murakkab turlar | 8–15 | 95 | 0 |
 | 3. Concurrency | 16–18 | 56 | 0 |
 | 4. Runtime va ichki tuzilish | 19–20 | 45 | 0 |
@@ -134,3 +134,4 @@ npm run sync:curriculum   # Subjects/go_full.json o'zgarsa
 | 4 | 2026-12-23 | **1.3 Go'ni o'rnatish** — 16 bo'lim (distributiv tuzilishi, 3 OS bo'yicha o'rnatish, tekshirish, yangilash/o'chirish, golang.org/dl, GOTOOLCHAIN asoslari, CI/Docker); viz: `1-3-toolchain-picker` (go.mod go/toolchain + GOTOOLCHAIN → qaysi toolchain ishlaydi) | Go 1.26.0 + keshdagi 1.25.5/1.27.4 toolchain'larda tekshirildi: auto/local/goX.Y.Z xatti-harakati va xato matnlari, toolchain qatori faqat minimum. Topilmalar: `go run` bolaga `$GOROOT/bin` ni PATH boshiga qo'shadi; Go 1.25+ distributivida pprof/trace/nm yo'q (talab bo'yicha quriladi); `go mod init` yozadigan `go` qatori toolchain'ga bog'liq (1.26.0 → `go 1.25.0`, 1.27.4 → `go 1.27.4`). GOROOT/GOPATH/GOBIN/go env faqat qisqa eslatildi — 1.4–1.7 da batafsil |
 | 5 | 2026-12-23 | **1.4 GOROOT** — 14 bo'lim (GOROOT ta'rifi, GOROOT/GOPATH/GOMODCACHE/GOBIN/GOTOOLDIR farqi, findGOROOT algoritmi, har bir toolchain'ning o'z GOROOT'i, runtime.GOROOT() deprecated, -trimpath, time/tzdata); viz: `1-4-goroot-resolver` (5 senariy: oddiy, symlink, ko'chirilgan, GOROOT=/nope, versiya nomuvofiqligi), `1-4-goroot-explorer` (GOROOT papkalari bo'ylab interaktiv) | Algoritm `src/cmd/go/internal/cfg/cfg.go` dan o'qildi (env tekshiruvsiz → exe/../.. da `pkg/tool` → symlink → build yo'li). Go 1.26 da tekshirildi: ko'chirilgan nusxa ishlaydi; `GOROOT=/nope` → cannot find GOROOT; `GOROOT=/tmp` → `package fmt is not in std`; boshqa versiya GOROOT → `compile: version ... does not match`; GOPATH=GOROOT ogohlantirishi; -trimpath bilan `runtime.GOROOT()`="" va stack trace'da qisqa yo'llar; bwrap'da (scratch o'xshash) tzdata'siz `unknown time zone`, `-tags timetzdata` bilan ishlaydi. Misollardagi ba'zi yo'llar (`/opt/go`, `/home/ci-runner`) scratchpad yo'llari o'rniga qo'yilgan |
 | 6 | 2026-12-24 | **1.5 GOPATH** — 15 bo'lim (standart qiymat, GOPATH evolyutsiyasi StepPlayer'da 1.0→1.22, GOPATH rejimi vs modul rejimi, bugungi ~/go tuzilishi, read-only modul keshi va `go clean -modcache`, ro'yxat GOPATH, CI/Docker keshlash, eski loyihani migratsiya); viz: `1-5-gopath-explorer` (~/go papkalari, eski src/pkg belgilangan), `1-5-import-resolver` (import GOPATH rejimi / ro'yxat / topilmadi / modul rejimida qanday hal qilinadi) | Izolyatsiyalangan GOPATH'larda Go 1.26 (+1.27.4) da tekshirildi: nisbiy GOPATH xatosi; HOME yo'q → `module cache not found`; ro'yxatda faqat birinchi element (GOMODCACHE, go install); kesh fayllari `-r--r--r--`, `rm -rf` Permission denied; `-modcacherw` faqat papkalarni yoziladigan qoldiradi (fayllar baribir r--); `cache/download/@v` tarkibi; `!burnt!sushi` kodlash; `GO111MODULE=off` 1.27 da ham ishlaydi, `go get` esa yo'q; `go mod init` GOPATH/src ichida yo'lni o'zi aniqlaydi; `build.Default.GOPATH` `go env -w` ni ko'rmaydi. Topilma: `go help gopath` “~/go da distributiv bo'lsa GOPATH bo'sh” deydi, lekin rasmiy go binary -trimpath bilan yig'ilgani uchun `runtime.GOROOT()` bo'sh va tekshiruv ishlamaydi (HOME=/usr/local → GOPATH=/usr/local/go + ogohlantirish). Misollarda `/home/user01` → `/home/user` |
+| 7 | 2026-12-24 | **1.6 GOBIN** — 15 bo'lim (standart qiymat, go build/install/run farqi, go install ichkarida StepPlayer, binary nomi qoidalari, @version vs lokal, PATH va soyada qolish, build info / `go version -m`, Go 1.24 `tool` direktivasi, cross-compile cheklovi); viz: `1-6-install-target` (GOBIN × GOPATH × platforma × paket → binary yo'li yoki xato) | Go 1.26 da tekshirildi: GOBIN bo'sh → birinchi GOPATH/bin; nisbiy GOBIN → `GOBIN must be an absolute path` (`go env -w` esa tekshirmay saqlaydi); `/v2` modul → `tool` nomi; kutubxona uchun go install jim; GOBIN'siz cross → `bin/windows_amd64/hello.exe`, GOBIN bilan → `cannot install cross-compiled binaries`; modul tashqarisida versiyasiz → `requires a version`; `not a main package`; replace'li modul @version bilan rad etiladi (lokal file:// GOPROXY bilan sinaldi); Go 1.24+ VCS versiya (`v1.3.0`, `+dirty`, tegsiz pseudo-versiya); `go get -tool`, `go tool`, `go install tool`, `@none`; GOTOOLCHAIN=go1.27.4 bilan o'rnatilgan binary go1.27.4 ko'rsatadi. golangci-lint/mockgen versiyalari misol sifatida (v2.1.6, v0.5.0) — tekshirilmagan |
